@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Fika Commons or the Accra Audit in research, please cite it."
+title: "Fika Commons: founder-held records that investors' AI must ask"
+authors:
+  - name: "Fika Commons contributors"
+version: "0.1.0"
+date-released: "2026-12-17"
+license: Apache-2.0
+repository-code: "https://github.com/Fika-Accra/Fika-commons"
+url: "https://fika-accra.com/fika-commons.html"
+keywords: [founder data, data sovereignty, AI bias, Ghana, open standard]

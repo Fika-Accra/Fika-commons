@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fika-accra.com/schema/founder-terms-0.1.json",
+  "title": "Founder Terms v0.1",
+  "type": "object",
+  "required": ["terms_version", "record_id", "audience", "uses", "expires", "revocation_url"],
+  "additionalProperties": false,
+  "properties": {
+    "terms_version": { "const": "0.1" },
+    "record_id": { "type": "string", "pattern": "^ofr:[a-z]{2}:[a-z0-9-]+$" },
+    "audience": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["reader", "fields"],
+        "additionalProperties": false,
+        "properties": {
+          "reader": { "type": "string", "pattern": "^(investor|agent|researcher):[a-z0-9-]+$" },
+          "fields": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": ["*", "registration", "revenue_ttm", "customers", "team_size", "funding_raised", "round_open", "pilots", "impact"]
+            }
+          }
+        }
+      }
+    },
+    "uses": {
+      "type": "object",
+      "required": ["read", "ai-input", "ai-train", "resale"],
+      "additionalProperties": false,
+      "properties": {
+        "read": { "enum": ["allowed", "denied"] },
+        "ai-input": { "enum": ["allowed", "denied"] },
+        "ai-train": { "const": "denied" },
+        "resale": { "const": "denied" }
+      }
+    },
+    "expires": { "type": "string", "format": "date" },
+    "price": {
+      "type": "object",
+      "required": ["amount", "currency", "applies_to"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "applies_to": { "const": "commercial-data-buyers" }
+      }
+    },
+    "revocation_url": { "type": "string", "format": "uri" },
+    "revoked": { "type": "boolean" },
+    "council_vetoed": { "type": "array", "items": { "type": "string" } }
+  }
+}

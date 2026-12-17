@@ -1,0 +1,19 @@
+{
+  "terms_version": "0.1",
+  "record_id": "ofr:gh:example-foods",
+  "audience": [
+    { "reader": "investor:example-nordic-angels", "fields": ["*"] },
+    { "reader": "agent:example-screening-assistant", "fields": ["registration", "revenue_ttm", "team_size"] },
+    { "reader": "researcher:accra-audit", "fields": ["registration", "team_size", "pilots"] }
+  ],
+  "uses": {
+    "read": "allowed",
+    "ai-input": "allowed",
+    "ai-train": "denied",
+    "resale": "denied"
+  },
+  "expires": "2028-06-30",
+  "revocation_url": "https://example.org/terms/example-foods/revoked",
+  "revoked": false,
+  "council_vetoed": ["investor:example-barred-fund"]
+}

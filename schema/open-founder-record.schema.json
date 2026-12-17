@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fika-accra.com/schema/open-founder-record-0.1.json",
+  "title": "Open Founder Record v0.1",
+  "type": "object",
+  "required": ["record_version", "record_id", "company", "founders", "claims", "terms_url", "updated"],
+  "additionalProperties": false,
+  "properties": {
+    "record_version": { "const": "0.1" },
+    "record_id": { "type": "string", "pattern": "^ofr:[a-z]{2}:[a-z0-9-]+$" },
+    "company": {
+      "type": "object",
+      "required": ["name", "country", "sector", "stage"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "city": { "type": "string" },
+        "sector": { "type": "string" },
+        "founded": { "type": "string", "pattern": "^[0-9]{4}(-[0-9]{2})?$" },
+        "stage": { "enum": ["idea", "pre-seed", "seed", "series-a", "growth"] },
+        "website": { "type": "string", "format": "uri" }
+      }
+    },
+    "founders": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["display_name", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "display_name": { "type": "string" },
+          "role": { "type": "string" },
+          "links": { "type": "array", "items": { "type": "string", "format": "uri" } }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "terms_url": { "type": "string", "format": "uri" },
+    "updated": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "money": {
+      "type": "object",
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "required": ["id", "field", "value", "as_of", "tier"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "field": {
+          "enum": ["registration", "revenue_ttm", "customers", "team_size", "funding_raised", "round_open", "pilots", "impact"]
+        },
+        "value": { "type": "object" },
+        "as_of": { "type": "string", "format": "date" },
+        "tier": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "attester": {
+          "type": "object",
+          "required": ["type", "name"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "enum": ["registry", "accountant", "bank", "investor", "council", "rail"] },
+            "name": { "type": "string" }
+          }
+        },
+        "attested_on": { "type": "string", "format": "date" },
+        "evidence": { "type": "string" },
+        "signature": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "tier": { "minimum": 1 } } },
+          "then": { "required": ["attester", "attested_on"] }
+        },
+        {
+          "if": { "properties": { "field": { "enum": ["revenue_ttm", "funding_raised", "round_open"] } } },
+          "then": { "properties": { "value": { "$ref": "#/$defs/money" } } }
+        }
+      ]
+    }
+  }
+}

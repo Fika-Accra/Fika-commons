@@ -1,0 +1,62 @@
+{
+  "record_version": "0.1",
+  "record_id": "ofr:gh:example-foods",
+  "company": {
+    "name": "Example Foods Ltd",
+    "country": "GH",
+    "city": "Accra",
+    "sector": "Agri-logistics",
+    "founded": "2023-04",
+    "stage": "seed"
+  },
+  "founders": [
+    { "display_name": "Ama Example", "role": "Co-founder and CEO" },
+    { "display_name": "Kofi Example", "role": "Co-founder and CTO" }
+  ],
+  "claims": [
+    {
+      "id": "registration",
+      "field": "registration",
+      "value": { "registry": "Office of the Registrar of Companies", "status": "registered" },
+      "as_of": "2026-11-01",
+      "tier": 1,
+      "attester": { "type": "registry", "name": "Office of the Registrar of Companies" },
+      "attested_on": "2026-11-03",
+      "evidence": "Certificate of incorporation checked; copy held offline by the founder"
+    },
+    {
+      "id": "revenue-ttm",
+      "field": "revenue_ttm",
+      "value": { "amount": 84000, "currency": "USD" },
+      "as_of": "2026-10-31",
+      "tier": 2,
+      "attester": { "type": "accountant", "name": "Example Chartered Accountants" },
+      "attested_on": "2026-11-10"
+    },
+    {
+      "id": "team",
+      "field": "team_size",
+      "value": { "full_time": 6, "co_founders": 2 },
+      "as_of": "2026-11-01",
+      "tier": 3,
+      "attester": { "type": "council", "name": "Fika Commons founder council" },
+      "attested_on": "2026-11-15"
+    },
+    {
+      "id": "pilots",
+      "field": "pilots",
+      "value": { "description": "Three pilot customers in Kumasi" },
+      "as_of": "2026-11-01",
+      "tier": 0
+    },
+    {
+      "id": "round",
+      "field": "round_open",
+      "value": { "amount": 300000, "currency": "USD", "instrument": "SAFE" },
+      "as_of": "2026-12-01",
+      "tier": 0
+    }
+  ],
+  "terms_url": "https://example.org/terms/example-foods.json",
+  "updated": "2026-12-01T09:00:00Z"
+}
