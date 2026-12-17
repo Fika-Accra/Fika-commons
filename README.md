@@ -47,6 +47,12 @@ flowchart LR
     L --> F
 ```
 
+## Try the pilot app
+
+The founder app is live as a pilot: **https://fika-accra.com/fika-commons-app.html**
+
+Founders create a record, add claims, ask an accountant or the council to verify them, choose who may read what, preview exactly what each reader sees, and withdraw access. In the pilot everything stays on the founder's own device, and records export in the v0.1 format in this repository. The app applies the same rules as [`reference/policy.py`](reference/policy.py).
+
 ## Try it in two minutes
 
 You need Python 3.10 or later. Nothing to install for the demo.
